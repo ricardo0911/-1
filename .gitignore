@@ -1,0 +1,36 @@
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Dependency directories
+node_modules/
+target/
+.mvn/
+vendor/
+
+# Build outputs
+dist/
+build/
+bin/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Root files (Excluding documentation/personal files as per best practice)
+knowledge.zip
+*.docx
+thesis_full.txt
+thesis_full_utf8.txt
+
+# Environment variables
+.env
+.env.*
+!.env.example
