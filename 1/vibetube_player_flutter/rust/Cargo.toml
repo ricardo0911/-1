@@ -1,0 +1,8 @@
+[package]
+name = "player_rules"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "player_rules"
+crate-type = ["cdylib", "rlib"]
