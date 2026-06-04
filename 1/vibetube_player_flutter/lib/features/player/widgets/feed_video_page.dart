@@ -12,6 +12,7 @@ class FeedVideoPage extends StatefulWidget {
     required this.active,
     required this.shouldPrepare,
     required this.webMutedAutoplay,
+    required this.positionLabel,
     super.key,
   });
 
@@ -19,6 +20,7 @@ class FeedVideoPage extends StatefulWidget {
   final bool active;
   final bool shouldPrepare;
   final bool webMutedAutoplay;
+  final String positionLabel;
 
   @override
   State<FeedVideoPage> createState() => _FeedVideoPageState();
@@ -265,6 +267,7 @@ class _FeedVideoPageState extends State<FeedVideoPage> {
               const Center(
                 child: Icon(Icons.block, color: Colors.white38, size: 26),
               ),
+            if (widget.positionLabel.isNotEmpty) _buildPositionLabel(),
           ],
         ),
       ),
@@ -294,6 +297,42 @@ class _FeedVideoPageState extends State<FeedVideoPage> {
           width: size.width,
           height: size.height,
           child: VideoPlayer(controller),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPositionLabel() {
+    return Positioned(
+      left: 0,
+      right: 0,
+      bottom: 18,
+      child: SafeArea(
+        top: false,
+        child: IgnorePointer(
+          child: Center(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0x33000000),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                child: Text(
+                  widget.positionLabel,
+                  style: const TextStyle(
+                    color: Color(0xCCFFFFFF),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.4,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

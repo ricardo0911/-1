@@ -222,6 +222,12 @@ class _PlayerScreenState extends State<PlayerScreen> {
     return value;
   }
 
+  String _formatPositionLabel(int index, int total) {
+    final width = total < 10 ? 2 : total.toString().length;
+    final current = (index + 1).toString().padLeft(width, '0');
+    return '$current/$total';
+  }
+
   Future<void> _openDebugSheet() async {
     final selected = await showModalBottomSheet<String>(
       context: context,
@@ -365,6 +371,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
           active: index == _currentIndex,
           shouldPrepare: index == _currentIndex,
           webMutedAutoplay: kIsWeb,
+          positionLabel: _formatPositionLabel(index, _videos.length),
         );
       },
     );
